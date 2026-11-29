@@ -292,6 +292,8 @@ what stayed local.
   the native Anthropic SDK and the SSE `Turn` here, the Responses API in legal, two
   gateways and preserved thinking in wandly. Sharing them couples five apps' streaming
   code for little gain. Revisit only if the same client bug gets fixed twice.
+  **That condition was met (2026-11-29):** the clients and the tool loop are now shared in
+  shared-tools' chat-kit (its research/0007 D6), and every chat app calls models through it.
 - **LiteLLM's price table or OpenRouter.** LiteLLM's table is community-maintained and
   records nothing about measured behaviour, which is the expensive half. OpenRouter
   would change who receives the data, and wandly's privacy position depends on knowing

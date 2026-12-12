@@ -99,10 +99,11 @@ MANUAL: dict[str, dict] = {
     },
     # $8 in, $0.40 cached, $10 cache write (30 min), $40 out; above 272K input
     # tokens, $16 / $0.80 / $20 / $60 (pricing page and model page, read
-    # 2026-11-18). Four times GPT-6.2 Sol. 922,000 is the model page's "max input
-    # tokens" (1,050,000 context, 128,000 output;
-    # developers.openai.com/api/docs/models/gpt-6.2-astra, read 2026-11-18).
-    "openai:gpt-6.2-astra": {
+    # 2026-12-13). Four times GPT-6.2 Sol, and the same as GPT-6.2 Astra, which it
+    # replaced (research/0013). 922,000 is the model page's "max input tokens"
+    # (1,050,000 context, 128,000 output;
+    # developers.openai.com/api/docs/models/gpt-6.3-astra, read 2026-12-13).
+    "openai:gpt-6.3-astra": {
         "prompt_price_per_mtok": 8.00,
         "completion_price_per_mtok": 40.00,
         "cache_read_multiplier": 0.05,
@@ -112,7 +113,7 @@ MANUAL: dict[str, dict] = {
         "long_context_completion_price_per_mtok": 60.00,
         "context_tokens": 922_000,
         **_OPENAI_UNPUBLISHED,
-        "price_source": "https://developers.openai.com/api/docs/pricing, read 2026-11-18",
+        "price_source": "https://developers.openai.com/api/docs/pricing, read 2026-12-13",
     },
     # $1 in, $0.05 cached, $1.25 cache write (30 min), $5 out; above 272K input
     # tokens, $2 / $0.10 / $2.50 / $7.50 (pricing page, read 2026-10-27).

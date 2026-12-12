@@ -446,15 +446,16 @@ MEASURED: dict[str, dict] = {
             "images, Chat Completions tools 400."
         ),
     ),
-    # 2026-11-18, this repo (research/0012), the same probe as GPT-6.2 Sol and the
-    # same result on every fact: `none` and `minimal` are a 400 naming `low` to
-    # `max`; each of those five returned three parallel function calls, reasoning
-    # tokens 0 / 6 / 9 / 15 / 19, and unset echoed back as `medium` (0). Temperature
-    # 0.5 is a 400; the test image was described in full. On Chat Completions,
-    # tools with an effort are a 400. Replayed reasoning is counted as input: the
-    # follow-up's prompt was 200 without call 1's 9 reasoning tokens and 211 with
-    # them, and `reasoning.context='all_turns'`. Also served on the ChatGPT plan.
-    "openai:gpt-6.2-astra": dict(
+    # 2026-12-13, this repo (research/0013), the probe from 0011 and 0012 and the
+    # same result as GPT-6.2 Astra on every fact: `none` and `minimal` are a 400
+    # naming `low` to `max`; each of those five returned three parallel function
+    # calls, reasoning tokens 0 / 0 / 14 / 22 / 63, and unset echoed back as
+    # `medium` (0). Temperature 0.5 is a 400; the test image was described in full.
+    # On Chat Completions, tools with an effort are a 400. Replayed reasoning is
+    # counted as input: with call 1 at `max` (98 reasoning tokens), the follow-up's
+    # prompt was 204 without them and 329 with them, and
+    # `reasoning.context='all_turns'`. Also served on the ChatGPT plan.
+    "openai:gpt-6.3-astra": dict(
         supports_temperature=False,
         supports_images=True,
         supports_tools=True,
@@ -464,7 +465,7 @@ MEASURED: dict[str, dict] = {
         reports_cost=False,
         preserves_replayed_reasoning=True,
         measured=(
-            "2026-11-18, 0012: efforts, tools and replay on /v1/responses; temperature, "
+            "2026-12-13, 0013: efforts, tools and replay on /v1/responses; temperature, "
             "images, Chat Completions tools 400."
         ),
     ),

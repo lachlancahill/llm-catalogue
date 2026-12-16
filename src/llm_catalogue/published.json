@@ -74,7 +74,7 @@
     "replaced_by": null,
     "price_source": "https://api.deepinfra.com/models/list"
   },
-  "deepinfra:deepseek-ai/DeepSeek-V4.1-Flash-1017": {
+  "deepinfra:deepseek-ai/DeepSeek-V4.1-Flash-1214": {
     "prompt_price_per_mtok": 0.098,
     "completion_price_per_mtok": 0.294,
     "cache_read_multiplier": 0.03,
@@ -149,9 +149,9 @@
     "replaced_by": null,
     "price_source": "https://api.together.xyz/v1/models"
   },
-  "together:deepseek-ai/DeepSeek-V4.1-Flash-1017": {
-    "prompt_price_per_mtok": 0.3,
-    "completion_price_per_mtok": 1.2,
+  "together:deepseek-ai/DeepSeek-V4.1-Flash-1214": {
+    "prompt_price_per_mtok": 0.24,
+    "completion_price_per_mtok": 0.96,
     "cache_read_multiplier": 0.02,
     "cache_write_multiplier": 1.0,
     "discount": 0.0,

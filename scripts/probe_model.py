@@ -49,8 +49,8 @@ from scripts.common import configure_logging, openai_compatible_client
 logger = logging.getLogger(__name__)
 
 # --- What to probe. Edit before running. ---------------------------------------
-GATEWAY = "together"
-MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1017"
+GATEWAY = "deepinfra"
+MODEL = "deepseek-ai/DeepSeek-V4.1-Flash-1214"
 # The levels the model card, the lab and the gateway's page document, found by a
 # web search before running. Empty sweeps unset against `none` alone, which asks
 # "does it think, and can it be told not to".

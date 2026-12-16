@@ -138,39 +138,40 @@ MEASURED: dict[str, dict] = {
             "alternating). Images chat 0038."
         ),
     ),
-    # A checkpoint of V4.1-Flash, released 2026-10-17, measured from scratch. It
-    # replaced the September checkpoint (`DeepSeek-V4.1-Flash`, wandly 0169) on
-    # 2026-10-18 (research/0005); that entry's measurements are in git.
+    # The December checkpoint of V4.1-Flash, measured from scratch. It replaced the
+    # October one (`DeepSeek-V4.1-Flash-1017`, research/0004, 0005) on 2026-12-17
+    # (research/0014); that entry's measurements are in git.
     #
-    # Probed 2026-10-18 in this repo (probe_model.py, probe_images.py): accepts a
-    # temperature, a real `tool_calls` finish, reports cost. Sending no effort
-    # turns reasoning off (0 chars, 5 of 5), as on every DeepSeek checkpoint on DeepInfra.
+    # Probed 2026-12-17 in this repo (probe_model.py, probe_images.py): accepts a
+    # temperature, a real `tool_calls` finish, reports cost. Unlike every earlier
+    # DeepSeek checkpoint on DeepInfra, **sending no effort thinks**.
     #
     # Hard question, 5 samples a level, alternating, reasoning characters:
-    #   unset 0  none 0
-    #   low   median  1,471  range  1,283-2,472
-    #   high  median  3,447  range  2,482-23,042
-    #   max   median 30,999  range 26,767-33,766
-    # Each level sits wholly above the one below it (5 of 5 against 5 of 5), so
-    # all three go on the ladder. low against high is the narrow step: 2,472 and
-    # 2,482 are the closest pair. Documented levels: low/high/max (DeepSeek's API
-    # guide). All 25 runs were correct, `none` included, and none hit the 64,000
-    # ceiling. The September checkpoint drew 429s on `low`; this one served it.
+    #   none  0 (5 of 5)
+    #   unset median 10,370  range 3,186-15,018
+    #   low   median  3,159  range 2,003-9,811
+    #   high  median  4,623  range 4,426-8,184
+    #   max   median 13,562  range 8,235-26,299
+    # `max` is longer than `high` on 25 of 25 pairs, so both go on the ladder. `low`
+    # sits inside high's spread (high is longer on 20 of 25 pairs), so it is not on
+    # it, as on Together (0006). Unset lands between `high` and `max`: shorter than
+    # `max` on 19 of 25 pairs, so `below_max`. Documented levels: low/high/max. All
+    # answers were correct except one `none` run, and none hit the 64,000 ceiling.
     #
-    # Drops a replayed reasoning block: 38 prompt tokens with or without it, and
+    # Drops a replayed reasoning block: 63 prompt tokens with or without it, and
     # neither `thinking` nor `chat_template_kwargs` changes that. Image described
-    # in full ("green, with a red circle containing the number 47").
-    "deepinfra:deepseek-ai/DeepSeek-V4.1-Flash-1017": dict(
+    # in full ("Green background, red circle, number 47.").
+    "deepinfra:deepseek-ai/DeepSeek-V4.1-Flash-1214": dict(
         supports_tools=True,
         supports_temperature=True,
         supports_images=True,
-        effort_ladder=("none", "low", "high", "max"),
-        unset_effort="off",
+        effort_ladder=("none", "high", "max"),
+        unset_effort="below_max",
         reasoning_field="reasoning_content",
         reports_cost=True,
         preserves_replayed_reasoning=False,
         measured=(
-            "2026-10-18, this repo's probes: tools, temperature, ladder (5 samples a "
+            "2026-12-17, this repo's probes: tools, temperature, ladder (5 samples a "
             "level, alternating), replay, images."
         ),
     ),
@@ -231,40 +232,39 @@ MEASURED: dict[str, dict] = {
         ),
     ),
     # Its own entry, measured from scratch: nothing is inherited from the DeepInfra
-    # twin, and two facts differ from it (research/0006).
+    # twin or from the October checkpoint here (0006), and the ladder differs from
+    # both (research/0014).
     #
-    # Probed 2026-10-20 in this repo (probe_model.py, probe_images.py): accepts a
+    # Probed 2026-12-17 in this repo (probe_model.py, probe_images.py): accepts a
     # temperature, a real `tool_calls` finish, reasoning as `reasoning_content`.
     # Reports tokens and no cost, like every Together entry.
     #
     # Hard question, 5 samples a level, alternating, reasoning characters:
     #   none  0 (5 of 5)
-    #   unset median  3,241  range 1,762-19,404
-    #   low   median  2,343  range   941-11,898
-    #   high  median  4,706  range 2,222-7,453
-    #   max   median 23,346  range 5,136-47,038
-    # Unlike DeepInfra, sending nothing leaves reasoning on. It sits short of `max`
-    # (23 of 25 pairs below it), so unset is `below_max`. `low` does not separate
-    # from `high` (high is longer on only 17 of 25 pairs), so it is not on the
-    # ladder. `max` is longer than `high` on 24 of 25 pairs: the one exception is
-    # max's 5,136 against high's 7,453. All 25 runs were correct, `none` included,
-    # and none hit the 64,000 ceiling.
+    #   unset median 4,210  range 3,240-5,640
+    #   low   median 2,753  range 2,083-9,581
+    #   high  median 9,233  range 4,796-10,888
+    #   max   median 8,767  range 5,550-16,537
+    # `max` does not separate from `high` (longer on only 15 of 25 pairs), so it is
+    # not on the ladder, unlike 1017 here. `low` does not either (high is longer on
+    # 20 of 25). Sending nothing thinks, short of `max` on 24 of 25 pairs, so unset
+    # is `below_max`. All 25 runs were correct, `none` included, and none hit the
+    # 64,000 ceiling.
     #
-    # Drops a replayed reasoning block: 63 prompt tokens with or without it.
-    # `chat_template_kwargs` changes nothing, and `thinking` is a 400 ("missing
-    # field `type`"): Together reads it as its own object. Image described in full
-    # ("Green background, a red circle, and the number 47.").
-    "together:deepseek-ai/DeepSeek-V4.1-Flash-1017": dict(
+    # Drops a replayed reasoning block: 63 prompt tokens with or without it, and
+    # neither control changes that. Image described in full ("Green background,
+    # red circle, number 47.").
+    "together:deepseek-ai/DeepSeek-V4.1-Flash-1214": dict(
         supports_tools=True,
         supports_temperature=True,
         supports_images=True,
-        effort_ladder=("none", "high", "max"),
+        effort_ladder=("none", "high"),
         unset_effort="below_max",
         reasoning_field="reasoning_content",
         reports_cost=False,
         preserves_replayed_reasoning=False,
         measured=(
-            "2026-10-20, this repo's probes: tools, temperature, ladder (5 samples a "
+            "2026-12-17, this repo's probes: tools, temperature, ladder (5 samples a "
             "level, alternating), replay, images."
         ),
     ),

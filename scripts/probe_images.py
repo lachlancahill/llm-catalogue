@@ -28,7 +28,10 @@ from scripts.common import api_key, configure_logging, openai_compatible_client
 logger = logging.getLogger(__name__)
 
 # --- What to probe. Edit before running. ---------------------------------------
-KEYS = ("together:deepseek-ai/DeepSeek-V4.1-Flash-1017",)
+KEYS = (
+    "deepinfra:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+    "together:deepseek-ai/DeepSeek-V4.1-Flash-1214",
+)
 # -------------------------------------------------------------------------------
 
 QUESTION = (
